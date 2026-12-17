@@ -199,6 +199,20 @@
   border-color: orange;
 }
 
+/* ── Code link under the carousel ───────────────────────── */
+
+.carousel-code-link {
+  font-family: 'Aleo', serif;
+  font-size: 0.9rem;
+  color: orange;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 165, 0, 0.4);
+}
+
+.carousel-code-link:hover {
+  border-color: orange;
+}
+
 /* ── Dot indicators ─────────────────────────────────────── */
 
 .carousel-dots {
@@ -221,4 +235,22 @@
 .carousel-dot--active {
   background-color: orange;
   transform: scale(1.3);
+}
+/* ── Phones: tighter spacing so the center card fits ───── */
+
+@media (max-width: 768px) {
+  .carousel-stage {
+    padding: 0 0.5rem;
+    gap: 0.5rem;
+  }
+
+  .carousel-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 1.1rem;
+  }
+
+  .project-card {
+    width: 230px;
+  }
 }

@@ -12,6 +12,7 @@ export default function ResumeViewer() {
         style={{
           flex: 1,
           width: '100%',
+          minHeight: '70svh', // keeps it visible when the panels stack on phones
           borderRadius: '8px',
           border: '1px solid rgba(255,255,255,0.15)',
           boxShadow: '0 4px 24px rgba(0,0,0,0.4)',

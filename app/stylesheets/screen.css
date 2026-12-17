@@ -12,3 +12,17 @@ html, body, div {
     display: inline-flex;
     overflow: hidden;
 }
+/* Phones: stack the menu panel above the content panel */
+@media (max-width: 768px) {
+    .screen-container {
+        display: flex;
+        width: 100%;
+        height: auto;
+        box-shadow: none;
+    }
+
+    /* The content panel gets at least a full screen of room */
+    .screen-container + .screen-container {
+        min-height: 100svh;
+    }
+}

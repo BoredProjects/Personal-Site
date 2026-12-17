@@ -101,6 +101,20 @@ export default function ProjectCarousel() {
         </button>
       </div>
 
+      {/* Code link for the project in the middle, when it has one */}
+      {PROJECTS[center].code && (
+        <a
+          className="carousel-code-link"
+          href={PROJECTS[center].code}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-umami-event="Code viewed"
+          data-umami-event-project={PROJECTS[center].title}
+        >
+          View code on GitHub →
+        </a>
+      )}
+
       {/* Dot indicators */}
       <div className="carousel-dots">
         {PROJECTS.map((_, i) => (

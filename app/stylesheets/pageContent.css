@@ -33,3 +33,15 @@
 .page-body-content{
     padding: 8%;
 }
+/* Phones: let the text set the height instead of filling the panel */
+@media (max-width: 768px) {
+  .page-content-container,
+  .page-header-container,
+  .page-body-container {
+    height: auto;
+  }
+
+  .page-body-content {
+    padding: 1.5rem 0.5rem;
+  }
+}

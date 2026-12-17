@@ -16,7 +16,9 @@ Then open http://localhost:3000.
 ## Where to edit content
 
 - **About Me and Experience text:** `app/sections.ts`
-- **Projects:** the `PROJECTS` list in `app/projects.ts`. Project images go in `public/`.
+- **Projects:** the `PROJECTS` list in `app/projects.ts`. Project images go in `public/`. Add a `code` link to a project to show "View code on GitHub" under the carousel.
+- **Name, title and contact links:** the intro in `app/comps/Directory.tsx` and the links in `app/lib/contact.ts`
+- **Link preview image:** `app/opengraph-image.tsx`
 - **Resume:** replace `public/Dean_Ramirez_Resume.pdf` (keep the same name, or update `app/lib/resume.ts`)
 
 ## Visitor tracking
@@ -24,6 +26,8 @@ Then open http://localhost:3000.
 The site uses [Umami Cloud](https://cloud.umami.is) (free tier). It counts visitors plus these events:
 
 - **Section viewed:** a menu section was opened (split by section name)
+- **Contact clicked:** LinkedIn, GitHub or Email was clicked (split by link)
+- **Code viewed:** a project's GitHub link was clicked
 - **Project opened:** a project card was clicked through (split by project name)
 - **Resume downloaded** and **Resume opened**
 

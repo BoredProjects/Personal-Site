@@ -33,3 +33,12 @@ html, body, div {
 }
 
 
+
+/* Phones: panels stack vertically and the page scrolls normally */
+@media (max-width: 768px) {
+  .main-body {
+    flex-direction: column;
+    overflow: visible;
+    height: auto;
+  }
+}

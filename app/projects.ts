@@ -4,6 +4,7 @@ export interface Project {
   desc: string;
   image: string;   // URL or imported image src
   link: string;
+  code?: string;   // optional GitHub repo link; shows "View code" under the carousel
 }
 
 // ── Edit your projects here ──────────────────────────────────────────────────
