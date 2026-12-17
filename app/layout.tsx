@@ -3,8 +3,8 @@ import './globals.css'; // your global CSS file
 import type { ReactNode } from 'react';
 
 export const metadata = {
-  title: 'My Website',
-  description: 'About Me Page',
+  title: 'Dean Ramirez | Portfolio',
+  description: 'Portfolio of Dean Ramirez: data analytics and full-stack web projects.',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

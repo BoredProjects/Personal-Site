@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import '../stylesheets/ProjectCarousal.css'
+import '../stylesheets/ProjectCarousel.css';
 
 interface Project {
   title: string;
@@ -14,12 +14,12 @@ interface Project {
 const PROJECTS: Project[] = [
   {
     title: "Hotel Analysis",
-    desc: "Internal RESTful web app serving as a central data hub built with PostgreSQL, Express.js, and React. Built from a kaggle dataset of 200k records.",
+    desc: "An analytics dashboard over 200k hotel booking records from Kaggle, built with PostgreSQL, Express.js, and React. Loads the raw data into a relational database and charts booking demand by day and month across city and resort hotels.",
     image: "/hotel-analysis.png",   // ← paste an image URL, or import and use the variable name
     link: "https://fe-hotel-technical-analysis-production.up.railway.app/",
   },{
-    title: "Market Place",
-    desc: "A full stack marketplace MVP built with Next.js and Express. Features a customer facing shop with cart and multi-step checkout, and an admin back-office with inventory management, vendor CRM, order tracking, and a guided tooltip tour. ",
+    title: "Inventory & Supplier Management",
+    desc: "An inventory and supplier management system built with Next.js, Express.js, TypeScript, and PostgreSQL. The admin back office handles inventory with low stock reorder alerts, supplier management, purchase workflows, and order tracking, with a customer-facing storefront and a guided tour on top.",
     image: '/market-place.png',
     link: 'https://marketplace-production-82c0.up.railway.app/'
   },{
@@ -55,7 +55,7 @@ export default function ProjectCarousel() {
 
   return (
     <div className="carousel-wrapper">
-      <h2 className="carousel-heading">Stuff I've Been Working On</h2>
+      <h2 className="carousel-heading">Stuff I&apos;ve Been Working On</h2>
 
       <div className="carousel-stage">
         {/* Left arrow */}
@@ -89,7 +89,7 @@ export default function ProjectCarousel() {
                   onClick={(e) => {
                     if (!isCenter) {
                       e.preventDefault();
-                      pos < 0 ? prev() : next();
+                      if (pos < 0) prev(); else next();
                     }
                   }}
                 >

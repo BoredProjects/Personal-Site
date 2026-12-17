@@ -4,23 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import Screen from "./comps/Screen";
 import Directory from "./comps/Directory";
 import PageContent from "./comps/PageContent";
-import ProjectCarousel from "./comps/ProjectCarousal";
+import ProjectCarousel from "./comps/ProjectCarousel";
 import ResumeViewer from "./comps/ResumeViewer";
-
-interface Section {
-  title: string;
-  desc: string;
-}
+import { SECTIONS, type Section } from "./sections";
 
 export default function Home() {
-  const bodyRef = useRef<HTMLDivElement | null>(null);
-  const innerDivRef = useRef<HTMLDivElement | null>(null);
   const mousePos = useRef({ x: 50, y: 50 });
-  const [section, setSection] = useState<Section | null>({
-    title: "About Me",
-    desc:
-      "In my free time, you can often find me either planning my next outdoor adventure or playing games with friends. Some of my recent trips include exploring the Garden of the Gods in Colorado, which was an unforgettable experience. I also like to set aside time to practice new technologies that can make my day-to-day life easier. When I'm relaxing at home, I enjoy diving into games like Kenshi and Hearts of Iron, which let me relax or sometimes mod them for custom adventures.",
-  });
+  const [section, setSection] = useState<Section>(SECTIONS[0]);
 
   const ripple = useRef({
     active: false,
@@ -30,10 +20,6 @@ export default function Home() {
 
   const defaultColor = "rgba(128,94,115,0.2)";
   const edgeColor = "rgb(253,251,212,.2)";
-
-  const updateSelection = (content: Section) => {
-    setSection(content);
-  };
 
   const getRGB = (color: string) => {
     const match = color.match(/\d+/g);
@@ -83,7 +69,7 @@ export default function Home() {
       bgLayer.style.background = gradients.join(",");
     };
 
-    const mouseHandler = (e: MouseEvent) => {
+    const mouseHandler = (e: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       mousePos.current = {
         x: ((e.clientX - rect.left) / rect.width) * 100,
@@ -115,39 +101,29 @@ export default function Home() {
 
     render();
 
-    document.addEventListener("mousemove", mouseHandler);
-    document.addEventListener("mousedown", clickHandler);
+    document.addEventListener("pointermove", mouseHandler);
+    document.addEventListener("pointerdown", clickHandler);
 
     return () => {
-      document.removeEventListener("mousemove", mouseHandler);
-      document.removeEventListener("mousedown", clickHandler);
+      document.removeEventListener("pointermove", mouseHandler);
+      document.removeEventListener("pointerdown", clickHandler);
     };
   }, []);
 
   return (
-    <div ref={bodyRef} className="page-container">
+    <div className="page-container">
       <div id="under-mouse" className="main-body">
         <div className="mouse-bg" />
         <Screen>
-          <Directory
-            updateSelection={updateSelection}
-            onInnerDivMount={(el) => {
-              innerDivRef.current = el;
-            }}
-          />
+          <Directory updateSelection={setSection} />
         </Screen>
         <Screen>
-          {section?.desc === "__projects__" ? (
+          {section.kind === "projects" ? (
             <ProjectCarousel />
-          ) : section?.desc === "__resume__" ? (
+          ) : section.kind === "resume" ? (
             <ResumeViewer />
-          ) : section ? (
-            <PageContent title={section.title} desc={section.desc} />
           ) : (
-            <PageContent
-              title="Select a section"
-              desc="Please choose a section from the menu."
-            />
+            <PageContent title={section.title} desc={section.desc ?? ""} />
           )}
         </Screen>
       </div>
