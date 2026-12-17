@@ -15,6 +15,8 @@ export default function Directory({ updateSelection }: DirectoryProps) {
               <li key={section.title} className='content-item'>
                 <button
                   className='page-button'
+                  data-umami-event='Section viewed'
+                  data-umami-event-section={section.title}
                   onClick={() => updateSelection(section)}
                 >
                   {section.title}

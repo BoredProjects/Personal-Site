@@ -1,6 +1,5 @@
 import '../stylesheets/page.css';
-
-const RESUME_PATH = '/Dean_Ramirez_Resume.pdf';
+import { RESUME_PATH } from '../lib/resume';
 
 export default function ResumeViewer() {
   return (
@@ -20,11 +19,12 @@ export default function ResumeViewer() {
       >
         <p style={{ textAlign: 'center' }}>
           Your browser can&apos;t display the PDF here.{' '}
-          <a href={RESUME_PATH} target="_blank" rel="noopener noreferrer">Open the resume</a>
+          <a href="/resume/open" target="_blank" rel="noopener noreferrer">Open the resume</a>
         </p>
       </object>
       <a
-        href={RESUME_PATH}
+        // Goes through /resume/download so the server can count it
+        href="/resume/download"
         download="Dean_Ramirez_Resume.pdf"
         className="resume-download-btn"
         style={{ alignSelf: 'center' }}

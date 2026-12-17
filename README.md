@@ -16,5 +16,20 @@ Then open http://localhost:3000.
 ## Where to edit content
 
 - **About Me and Experience text:** `app/sections.ts`
-- **Projects:** the `PROJECTS` list at the top of `app/comps/ProjectCarousel.tsx`. Project images go in `public/`.
-- **Resume:** replace `public/Dean_Ramirez_Resume.pdf` (keep the same name, or update `app/comps/ResumeViewer.tsx`)
+- **Projects:** the `PROJECTS` list in `app/projects.ts`. Project images go in `public/`.
+- **Resume:** replace `public/Dean_Ramirez_Resume.pdf` (keep the same name, or update `app/lib/resume.ts`)
+
+## Visitor tracking
+
+The site uses [Umami Cloud](https://cloud.umami.is) (free tier). It counts visitors plus these events:
+
+- **Section viewed:** a menu section was opened (split by section name)
+- **Project opened:** a project card was clicked through (split by project name)
+- **Resume downloaded** and **Resume opened**
+
+How it gets past ad blockers:
+
+- The tracking script and its events go through this site at `/_rs/...` (a rewrite in `next.config.ts`) instead of straight to Umami.
+- Project clicks and resume downloads are counted on the server. Project links go to `/go/<slug>` and resume links to `/resume/download` and `/resume/open`; each records the event and then redirects (`app/go`, `app/resume`, `app/lib/track.ts`). Each project's slug is set in `app/projects.ts`.
+
+Tracking turns on when `NEXT_PUBLIC_UMAMI_WEBSITE_ID` is set in Railway's variables. It's read at build time, so redeploy after setting it.

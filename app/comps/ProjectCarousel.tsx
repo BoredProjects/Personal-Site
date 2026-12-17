@@ -2,34 +2,7 @@
 import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import '../stylesheets/ProjectCarousel.css';
-
-interface Project {
-  title: string;
-  desc: string;
-  image: string;   // URL or imported image src
-  link: string;
-}
-
-// ── Edit your projects here ──────────────────────────────────────────────────
-const PROJECTS: Project[] = [
-  {
-    title: "Hotel Analysis",
-    desc: "An analytics dashboard over 200k hotel booking records from Kaggle, built with PostgreSQL, Express.js, and React. Loads the raw data into a relational database and charts booking demand by day and month across city and resort hotels.",
-    image: "/hotel-analysis.png",   // ← paste an image URL, or import and use the variable name
-    link: "https://fe-hotel-technical-analysis-production.up.railway.app/",
-  },{
-    title: "Inventory & Supplier Management",
-    desc: "An inventory and supplier management system built with Next.js, Express.js, TypeScript, and PostgreSQL. The admin back office handles inventory with low stock reorder alerts, supplier management, purchase workflows, and order tracking, with a customer-facing storefront and a guided tour on top.",
-    image: '/market-place.png',
-    link: 'https://marketplace-production-82c0.up.railway.app/'
-  },{
-    title: "Prospect Miner",
-    desc: "Pulls companies in an area that do not currently have a website. On the way!",
-    image: "",
-    link: ""
-  }
-];
-// ────────────────────────────────────────────────────────────────────────────
+import { PROJECTS } from '../projects';
 
 const VISIBLE = 3; // cards visible at once
 
@@ -73,7 +46,8 @@ export default function ProjectCarousel() {
               return (
                 <motion.a
                   key={index}
-                  href={project.link}
+                  // Goes through /go/<slug> so the server can count the visit, then redirects
+                  href={project.link ? `/go/${project.slug}` : undefined}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`project-card ${isCenter ? "project-card--active" : "project-card--side"}`}
@@ -90,6 +64,9 @@ export default function ProjectCarousel() {
                     if (!isCenter) {
                       e.preventDefault();
                       if (pos < 0) prev(); else next();
+                    } else if (!project.link) {
+                      // Projects without a link yet (e.g. Prospect Miner) stay put
+                      e.preventDefault();
                     }
                   }}
                 >
