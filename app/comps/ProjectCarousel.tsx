@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import '../stylesheets/ProjectCarousel.css';
+import { GITHUB_URL } from '../lib/contact';
 import { PROJECTS } from '../projects';
 
 const VISIBLE = 3; // cards visible at once
@@ -31,7 +32,23 @@ export default function ProjectCarousel() {
 
   return (
     <div className="carousel-wrapper">
-      <h2 className="carousel-heading">Stuff I&apos;ve Been Working On</h2>
+      <header>
+        <h2 className="carousel-heading">Stuff I&apos;ve Been Working On</h2>
+        <p className="carousel-note">
+          Check{' '}
+          <a
+            className="carousel-code-link"
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-umami-event="Contact clicked"
+            data-umami-event-type="GitHub"
+          >
+            GitHub
+          </a>{' '}
+          for the public versions!
+        </p>
+      </header>
 
       <div className="carousel-stage">
         {/* Left arrow */}

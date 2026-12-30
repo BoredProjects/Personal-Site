@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import ProjectCarousel from "../../app/comps/ProjectCarousel";
+import { GITHUB_URL } from "../../app/lib/contact";
 import { PROJECTS, type Project } from "../../app/projects";
 
 const original = [...PROJECTS];
@@ -103,6 +104,14 @@ describe("ProjectCarousel", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "Next project" }));
     expect(screen.queryByRole("link", { name: /view code on github/i })).not.toBeInTheDocument();
+  });
+
+  it("points to GitHub for the public versions", () => {
+    render(<ProjectCarousel />);
+    const link = screen.getByRole("link", { name: "GitHub" });
+    expect(link).toHaveAttribute("href", GITHUB_URL);
+    expect(link).toHaveAttribute("data-umami-event-type", "GitHub");
+    expect(link.parentElement).toHaveTextContent("Check GitHub for the public versions!");
   });
 
   it("gives project images alt text", () => {
