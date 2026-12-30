@@ -13,6 +13,13 @@ npm run dev
 
 Then open http://localhost:3000.
 
+## Tests
+
+```bash
+npm test           # content, tracking, routes and components; takes a few seconds
+npm run test:e2e   # builds the site and checks it in Chrome (Chrome must be installed)
+```
+
 ## Where to edit content
 
 - **About Me and Experience text:** `app/sections.ts`

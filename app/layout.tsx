@@ -3,11 +3,11 @@ import './globals.css'; // your global CSS file
 import type { ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
+import { SITE_URL } from './lib/site';
 
 // Umami Cloud website ID. Set it in Railway's variables; tracking is off when it's missing.
 const UMAMI_WEBSITE_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 
-const SITE_URL = 'https://deans-p-site.up.railway.app';
 const TITLE = 'Dean Ramirez | ERP Technical Consultant';
 const DESCRIPTION =
   'ERP technical consultant focused on data conversion, integrations, and reporting. Projects, experience, and resume.';

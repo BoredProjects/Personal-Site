@@ -3,10 +3,11 @@ import { SECTIONS, type Section } from '../sections';
 import { CONTACT_LINKS } from '../lib/contact';
 
 interface DirectoryProps {
+  current: Section; // the open section, marked in the menu
   updateSelection: (section: Section) => void;
 }
 
-export default function Directory({ updateSelection }: DirectoryProps) {
+export default function Directory({ current, updateSelection }: DirectoryProps) {
   return (
     <div className='directory-container'>
       <div className='sections-container'>
@@ -22,6 +23,7 @@ export default function Directory({ updateSelection }: DirectoryProps) {
               <li key={section.title} className='content-item'>
                 <button
                   className='page-button'
+                  aria-current={section.title === current.title ? 'true' : undefined}
                   data-umami-event='Section viewed'
                   data-umami-event-section={section.title}
                   onClick={() => updateSelection(section)}

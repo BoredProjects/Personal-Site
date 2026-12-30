@@ -10,8 +10,11 @@ html, body, div {
     height: 100%;
     box-shadow: 8px 0 10px -6px rgba(0, 0, 0, 0.25);
     display: inline-flex;
-    overflow: hidden;
+    /* Long content scrolls inside its panel instead of being cut off */
+    overflow-x: hidden;
+    overflow-y: auto;
 }
+
 /* Phones: stack the menu panel above the content panel */
 @media (max-width: 768px) {
     .screen-container {

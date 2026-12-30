@@ -2,7 +2,9 @@
 
 .carousel-wrapper {
   width: 100%;
-  height: 100%;
+  /* grows past the panel when the cards are tall, so the panel can scroll to all of it */
+  height: auto;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -16,9 +18,10 @@
   font-family: 'Aleo', serif;
   font-size: 1.8rem;
   font-weight: 400;
-  color: orange;
+  color: var(--accent);
   letter-spacing: 0.04em;
   margin: 0;
+  text-align: center;
 }
 
 /* ── Stage (arrows + track) ─────────────────────────────── */
@@ -29,15 +32,16 @@
   justify-content: center;
   gap: 1.5rem;
   width: 100%;
+  height: auto;
   padding: 0 2rem;
   box-sizing: border-box;
 }
 
-/* ── Track holds the 3 visible cards side by side ──────── */
+/* ── Track holds the visible cards side by side ────────── */
 
 .carousel-track {
   display: flex;
-  align-items: center;
+  align-items: stretch; /* every card is as tall as the tallest one */
   justify-content: center;
   gap: 1.2rem;
   /* prevent overflow from side cards */
@@ -58,7 +62,7 @@
   cursor: pointer;
   flex-shrink: 0;
   width: 260px;
-  height: 360px;
+  min-height: 360px; /* grows to fit the description */
   background-color: rgb(40, 52, 60);
   border: 1px solid rgba(255, 165, 0, 0.15);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
@@ -81,12 +85,19 @@
   pointer-events: auto;
 }
 
-/* ── Image area (top half) ──────────────────────────────── */
+/* Empty slot beside the active card when there are only two projects */
+.project-card-spacer {
+  flex-shrink: 0;
+  width: 260px;
+  height: auto;
+}
+
+/* ── Image area ─────────────────────────────────────────── */
 
 .card-image-wrapper {
   position: relative;
   width: 100%;
-  height: 50%;
+  height: 160px;
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -114,12 +125,6 @@
   opacity: 0.4;
 }
 
-.placeholder-text {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.3);
-  font-family: 'Aleo', serif;
-}
-
 .card-image-overlay {
   position: absolute;
   bottom: 0;
@@ -129,15 +134,15 @@
   background: linear-gradient(to bottom, transparent, rgb(40, 52, 60));
 }
 
-/* ── Text area (bottom half) ────────────────────────────── */
+/* ── Text area ──────────────────────────────────────────── */
 
 .card-body {
-  flex: 1;
+  flex: 1 0 auto;
+  height: auto;
   padding: 1rem 1.2rem 1.2rem;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  overflow: hidden;
 }
 
 .card-title {
@@ -155,10 +160,6 @@
   color: rgba(255, 255, 255, 0.7);
   margin: 0;
   line-height: 1.5;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
 }
 
 .card-cta {
@@ -179,8 +180,8 @@
 
 .carousel-arrow {
   background: none;
-  border: 1px solid rgba(255, 165, 0, 0.3);
-  color: orange;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  color: var(--accent);
   font-size: 1.4rem;
   width: 40px;
   height: 40px;
@@ -196,7 +197,7 @@
 
 .carousel-arrow:hover {
   background-color: rgba(255, 165, 0, 0.12);
-  border-color: orange;
+  border-color: var(--accent);
 }
 
 /* ── Code link under the carousel ───────────────────────── */
@@ -204,18 +205,19 @@
 .carousel-code-link {
   font-family: 'Aleo', serif;
   font-size: 0.9rem;
-  color: orange;
+  color: var(--accent);
   text-decoration: none;
-  border-bottom: 1px solid rgba(255, 165, 0, 0.4);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 .carousel-code-link:hover {
-  border-color: orange;
+  border-color: var(--accent);
 }
 
 /* ── Dot indicators ─────────────────────────────────────── */
 
 .carousel-dots {
+  height: auto;
   display: flex;
   gap: 0.5rem;
   align-items: center;
@@ -226,14 +228,14 @@
   height: 8px;
   border-radius: 50%;
   border: none;
-  background-color: rgba(255, 165, 0, 0.25);
+  background-color: color-mix(in srgb, var(--accent) 35%, transparent);
   cursor: pointer;
   padding: 0;
   transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
 .carousel-dot--active {
-  background-color: orange;
+  background-color: var(--accent);
   transform: scale(1.3);
 }
 /* ── Phones: tighter spacing so the center card fits ───── */
@@ -250,7 +252,8 @@
     font-size: 1.1rem;
   }
 
-  .project-card {
+  .project-card,
+  .project-card-spacer {
     width: 230px;
   }
 }

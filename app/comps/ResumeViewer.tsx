@@ -1,4 +1,5 @@
 import '../stylesheets/page.css';
+import '../stylesheets/directory.css'; // the download button's style
 import { RESUME_PATH } from '../lib/resume';
 
 export default function ResumeViewer() {

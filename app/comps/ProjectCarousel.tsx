@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import '../stylesheets/ProjectCarousel.css';
 import { PROJECTS } from '../projects';
@@ -15,6 +15,9 @@ export default function ProjectCarousel() {
 
   // Determine which indices are visible and their positions
   const getSlots = () => {
+    // Too few projects to fill every slot: show each one once, in order
+    if (total < VISIBLE) return PROJECTS.map((_, index) => ({ index, pos: index - center }));
+
     const slots: { index: number; pos: number }[] = [];
     const half = Math.floor(VISIBLE / 2);
     for (let offset = -half; offset <= half; offset++) {
@@ -38,6 +41,8 @@ export default function ProjectCarousel() {
 
         {/* Cards */}
         <div className="carousel-track">
+          {/* With two projects, an empty slot on the open side keeps the active card centered */}
+          {total === 2 && center === 0 && <div className="project-card-spacer" />}
           <AnimatePresence mode="popLayout">
             {getSlots().map(({ index, pos }) => {
               const project = PROJECTS[index];
@@ -65,7 +70,7 @@ export default function ProjectCarousel() {
                       e.preventDefault();
                       if (pos < 0) prev(); else next();
                     } else if (!project.link) {
-                      // Projects without a link yet (e.g. Prospect Miner) stay put
+                      // Projects without a link yet stay put
                       e.preventDefault();
                     }
                   }}
@@ -76,8 +81,7 @@ export default function ProjectCarousel() {
                       <img src={project.image} alt={project.title} className="card-image" />
                     ) : (
                       <div className="card-image-placeholder">
-                        <span className="placeholder-icon">&#128247;</span>
-                        <span className="placeholder-text">Add image URL</span>
+                        <span className="placeholder-icon" aria-hidden="true">&#128247;</span>
                       </div>
                     )}
                     <div className="card-image-overlay" />
@@ -87,12 +91,13 @@ export default function ProjectCarousel() {
                   <div className="card-body">
                     <h3 className="card-title">{project.title}</h3>
                     <p className="card-desc">{project.desc}</p>
-                    <span className="card-cta">View Project →</span>
+                    {project.link && <span className="card-cta">View Project →</span>}
                   </div>
                 </motion.a>
               );
             })}
           </AnimatePresence>
+          {total === 2 && center === 1 && <div className="project-card-spacer" />}
         </div>
 
         {/* Right arrow */}

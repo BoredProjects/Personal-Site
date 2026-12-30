@@ -78,7 +78,10 @@ export default function Home() {
       render();
     };
 
+    let frame = 0;
+
     const clickHandler = () => {
+      cancelAnimationFrame(frame); // a new click replaces the ripple still running
       ripple.current = {
         active: true,
         size: 1,
@@ -88,12 +91,12 @@ export default function Home() {
       const animate = () => {
         ripple.current.size += 0.6;
         ripple.current.opacity -= 0.03;
-        render();
         if (ripple.current.opacity > 0) {
-          requestAnimationFrame(animate);
+          frame = requestAnimationFrame(animate);
         } else {
           ripple.current.active = false;
         }
+        render(); // last, so the final frame puts the glow back to its normal size
       };
 
       animate();
@@ -105,6 +108,7 @@ export default function Home() {
     document.addEventListener("pointerdown", clickHandler);
 
     return () => {
+      cancelAnimationFrame(frame);
       document.removeEventListener("pointermove", mouseHandler);
       document.removeEventListener("pointerdown", clickHandler);
     };
@@ -115,7 +119,7 @@ export default function Home() {
       <div id="under-mouse" className="main-body">
         <div className="mouse-bg" />
         <Screen>
-          <Directory updateSelection={setSection} />
+          <Directory current={section} updateSelection={setSection} />
         </Screen>
         <Screen>
           {section.kind === "projects" ? (

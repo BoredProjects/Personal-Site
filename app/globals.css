@@ -4,6 +4,7 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --accent: #b35900; /* orange that stays readable on the light page background */
 }
 
 @theme inline {
@@ -17,6 +18,7 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --accent: orange;
   }
 }
 

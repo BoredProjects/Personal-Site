@@ -33,8 +33,21 @@
 .page-body-content{
     padding: 8%;
 }
+
+/* Room under long text once the panel scrolls */
+.page-body-content p{
+    padding-bottom: 2rem;
+}
+
 /* Phones: let the text set the height instead of filling the panel */
 @media (max-width: 768px) {
+  /* Also used by the page's outer wrapper. Centering there would push the top of
+     the page above where scrolling can reach. */
+  .page-container {
+    height: auto;
+    justify-content: flex-start;
+  }
+
   .page-content-container,
   .page-header-container,
   .page-body-container {
