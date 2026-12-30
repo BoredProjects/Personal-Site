@@ -8,9 +8,9 @@ import { SITE_URL } from './lib/site';
 // Umami Cloud website ID. Set it in Railway's variables; tracking is off when it's missing.
 const UMAMI_WEBSITE_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 
-const TITLE = 'Dean Ramirez | ERP Technical Consultant';
+const TITLE = 'Dean Ramirez | Full Stack & ERP Developer';
 const DESCRIPTION =
-  'ERP technical consultant focused on data conversion, integrations, and reporting. Projects, experience, and resume.';
+  'Full stack and ERP developer focused on data conversion, integrations, and reporting. Projects, experience, and resume.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

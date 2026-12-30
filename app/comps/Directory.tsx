@@ -13,7 +13,7 @@ export default function Directory({ current, updateSelection }: DirectoryProps) 
       <div className='sections-container'>
         <header className='intro'>
           <h1 className='intro-name'>Dean Ramirez</h1>
-          <p className='intro-title'>ERP Technical Consultant</p>
+          <p className='intro-title'>Full Stack &amp; ERP Developer</p>
           <p className='intro-focus'>Data conversion · Integrations · Reporting · SQL</p>
         </header>
 
